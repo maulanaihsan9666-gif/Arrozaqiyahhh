@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pondok Pesantren Arrozaqiyah</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+
+    <style>
+        :root {
+            --primary-green: #1b4d3e;
+            --light-green: #eef5f2;
+            --pure-white: #ffffff;
+            --dark-text: #2d3732;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--pure-white);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-green) !important;
+            font-size: 1.4rem;
+        }
+        .nav-link {
+            color: var(--dark-text) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        /* HERO COVER DENGAN GRADASI HIJAU-PUTIH */
+        /* Catatan: Ganti '91754.jpg' dengan path file foto pendiri Anda jika ditaruh di folder yang sama */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, rgba(27, 77, 62, 0.8) 0%, rgba(255, 255, 255, 1) 100%), 
+                        url('91754.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--pure-white);
+            padding-top: 80px;
+        }
+        .hero-title {
+            font-family: 'Amiri', serif;
+            font-size: 4rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+        .hero-text {
+            color: #f0f0f0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* SECTIONS & UTILITIES */
+        .section-padding {
+            padding: 80px 0;
+        }
+        .bg-light-green {
+            background-color: var(--light-green);
+        }
+        .text-green {
+            color: var(--primary-green);
+        }
+        .btn-green {
+            background-color: var(--primary-green);
+            color: var(--pure-white);
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-green:hover {
+            background-color: #12352b;
+            color: var(--pure-white);
+            transform: translateY(-2px);
+        }
+
+        /* CARD CUSTOM */
+        .custom-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            background: var(--pure-white);
+        }
+        .custom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(27, 77, 62, 0.1);
+        }
+
+        /* GALERI */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(27, 77, 62, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* MAPS */
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* BACK TO TOP */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        #backToTop:hover {
+            background-color: #12352b;
+            transform: scale(1.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0f2e25;
+            color: #d1e2dc;
+        }
+        footer a {
+            color: #a3c4ba;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--pure-white);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-mosque me-2"></i>ARROZAQIYAH
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#visimisi">Visi & Misi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#program">Pendidikan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pendaftaran">Pendaftaran</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-section">
+        <div class="container text-center text-lg-start">
+            <div class="row align-items-center">
+                <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1200">
+                    <h1 class="hero-title fw-bold text-green mb-2">Pondok Pesantren</h1>
+                    <h2 class="display-3 fw-bold text-dark mb-3">Arrozaqiyah</h2>
+                    <p class="lead text-muted fs-4 mb-4">Membentuk Generasi Robbani, Berilmu Luas, Teguh Beriman, dan Berakhlak Mulia Berlandaskan Khazanah Salafiyah.</p>
+                    <a href="#pendaftaran" class="btn btn-green btn-lg px-4 shadow">Daftar Santri Baru <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="profil" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-up">
+                    <img src="91754.jpg" alt="Foto Pendiri Pesantren" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-up" data-aos-delay="200">
+                    <h6 class="text-uppercase text-green fw-bold mb-2">🕌 Profil Pondok</h6>
+                    <h2 class="fw-bold mb-4">Mengenal Pondok Pesantren Arrozaqiyah</h2>
+                    <p class="text-muted justify-text">Pondok Pesantren Arrozaqiyah merupakan lembaga pendidikan Islam tafsir dan salafiyah yang berkomitmen melahirkan kader ulama serta cendekiawan muslim masa depan. Didirikan atas asas keikhlasan pengabdian para masyayikh, pondok ini memadukan kemurnian pengajaran kitab kuning (turats) dengan adaptasi nilai moral universal demi menjawab tantangan zaman modern.</p>
+                    <p class="text-muted">Dengan lingkungan religius yang asri, tenang, dan kondusif, para santri dibimbing secara intensif oleh dewan asatidz yang kompeten di bidangnya guna menanamkan karakter kemandirian dan kesalehan sosial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visimisi" class="section-padding bg-light-green">
+        <div class="container text-center">
+            <h6 class="text-uppercase text-green fw-bold mb-2">👨‍🏫 Arah Perjuangan</h6>
+            <h2 class="fw-bold mb-5">Visi & Misi</h2>
+            <div class="row g-4 text-start">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="p-4 bg-white h-100 rounded-4 shadow-sm border-start border-4 border-success">
+                        <h4 class="fw-bold text-green mb-3"><i class="fa-solid fa-eye me-2"></i> Visi</h4>
+                        <p class="text-muted">Menjadi pusat keunggulan (*Center of Excellence*) pendidikan Islam integratif yang mencetak generasi bertaraf spiritual kokoh, intelek, mandiri, dan berwawasan global.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="p-4 bg-white h-100 rounded-4 shadow-sm border-start border-4 border-success">
+                        <h4 class="fw-bold text-green mb-3"><i class="fa-solid fa-bullseye me-2"></i> Misi</h4>
+                        <ul class="text-muted ps-3">
+                            <li class="mb-2">Menyelenggarakan pendidikan ilmu syar'i secara mendalam melalui penelaahan kitab klasik dan modern.</li>
+                            <li class="mb-2">Menanamkan nilai-nilai karakter kepemimpinan, disiplin, akhlak mulia, dan keteladanan islami.</li>
+                            <li class="mb-2">Mengembangkan program menghafal (tahfidz) Al-Qur'an secara tartil, tepat, dan bersanad.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="program" class="section-padding">
+        <div class="container text-center">
+            <h6 class="text-uppercase text-green fw-bold mb-2">📖 Jalur Kurikulum</h6>
+            <h2 class="fw-bold mb-5">Program Pendidikan</h2>
+            <div class="row g-4 text-start">
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="card custom-card h-100 p-4">
+                        <div class="text-green mb-3"><i class="fa-solid fa-book-quran fa-3x"></i></div>
+                        <h4 class="fw-bold">Tahfidzul Qur'an</h4>
+                        <p class="text-muted small">Program akselerasi dan bimbingan khusus hafalan Al-Qur'an 30 juz lengkap dengan tajwid, makharijul huruf, serta pemahaman tafsir mendasar.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card custom-card h-100 p-4">
+                        <div class="text-green mb-3"><i class="fa-solid fa-scroll fa-3x"></i></div>
+                        <h4 class="fw-bold">Madrasah Diniyah</h4>
+                        <p class="text-muted small">Fokus kajian kitab kuning yang sistematis meliputi bidang ilmu Fikih, Ushul Fikih, Akidah-Akhlak, Hadits, Tarikh, serta alat gramatika (Nahwu-Sharaf).</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card custom-card h-100 p-4">
+                        <div class="text-green mb-3"><i class="fa-solid fa-graduation-cap fa-3x"></i></div>
+                        <h4 class="fw-bold">Pendidikan Formal</h4>
+                        <p class="text-muted small">Sinergi kurikulum Kementerian Agama dengan program pesantren melalui unit jenjang formal Madrasah Tsanawiyah (MTs) dan Madrasah Aliyah (MA).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="section-padding bg-light-green">
+        <div class="container text-center">
+            <h6 class="text-uppercase text-green fw-bold mb-2">🖼️ Lensa Kegiatan</h6>
+            <h2 class="fw-bold mb-5">Galeri Pesantren</h2>
+            <div class="row g-4">
+                <div class="col-sm-6 col-md-4" data-aos="fade-up">
+                    <a href="Kegiatan" class="glightbox" data-gallery="gallery1">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500" alt="Kegiatan Mengaji">
+                            <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white fa-2x"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <a href="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800" class="glightbox" data-gallery="gallery1">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=500" alt="Gedung Asrama">
+                            <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white fa-2x"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <a href="https://images.unsplash.com/photo-1590075865003-e48277afd55d?w=800" class="glightbox" data-gallery="gallery1">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1590075865003-e48277afd55d?w=500" alt="Kompleks Masjid">
+                            <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white fa-2x"></i></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pendaftaran" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h6 class="text-uppercase text-green fw-bold mb-2">📝 Penerimaan Baru</h6>
+                    <h2 class="fw-bold mb-4">Mari Bergabung Menjadi Bagian dari Santri Arrozaqiyah</h2>
+                    <p class="text-muted">Pendaftaran dibuka sepanjang semester ini secara online dan offline. Amankan kuota pendidikan terbaik bagi putra-putri Anda melalui pengisian formulir terintegrasi di samping.</p>
+                    <div class="d-flex align-items-center mt-4">
+                        <div class="bg-light-green p-3 rounded-circle text-green me-3"><i class="fa-solid fa-file-shield fa-2x"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Proses Seleksi Transparan</h5>
+                            <p class="text-muted small mb-0">Ujian meliputi baca tulis Al-Qur'an & pengetahuan dasar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card p-4 border-0 shadow-lg rounded-4">
+                        <h4 class="fw-bold text-green mb-4"><i class="fa-solid fa-file-pen me-2"></i>Formulir Pendaftaran</h4>
+                        <form action="#" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold">Nama Lengkap Calon Santri</label>
+                                <input type="text" class="form-control rounded-3" placeholder="Sesuai Akta Kelahiran" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold">Pilihan Program</label>
+                                <select class="form-select rounded-3">
+                                    <option>Tahfidzul Qur'an (Murni)</option>
+                                    <option>Kombinasi Reguler + MTs</option>
+                                    <option>Kombinasi Reguler + MA</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small fw-bold">No. HP / WhatsApp Orang Tua</label>
+                                <input type="tel" class="form-control rounded-3" placeholder="Contoh: 081234567xxx" required>
+                            </div>
+                            <button type="submit" class="btn btn-green w-100 py-2 mt-2">Kirim Formulir Pendaftaran</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="section-padding bg-light-green">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-uppercase text-green fw-bold mb-2">📞 Jalin Silaturahmi</h6>
+                <h2 class="fw-bold">Kontak & Lokasi Pondok</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="p-4 bg-white h-100 rounded-4 shadow-sm">
+                        <h4 class="fw-bold text-green mb-4">Informasi Hubungi</h4>
+                        
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fa-solid fa-location-dot text-green mt-1 me-3 fa-lg"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Alamat Utama</h6>
+                                <p class="text-muted small mb-0">Jl. KH. Ahmad Dahlan, No. 45, Kecamatan Pesantren, Indonesia</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fa-solid fa-envelope text-green mt-1 me-3 fa-lg"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Email Resmi</h6>
+                                <p class="text-muted small mb-0">sekretariat@arrozaqiyah.sch.id</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fa-brands fa-whatsapp text-success mt-1 me-3 fa-xl"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Layanan WhatsApp Center</h6>
+                                <a href="https://wa.me/6281234567890" target="_blank" class="text-success fw-bold small text-decoration-none">+62 812-3456-7890 <i class="fa-solid fa-arrow-up-right-from-square ms-1 small"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="map-container h-100">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.56347844211!2d107.5731168!3d-6.9034496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a119cbbde6e1b!2sBandung%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button id="backToTop" title="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-5">
+                    <h4 class="fw-bold text-white mb-3"><i class="fa-solid fa-mosque me-2"></i>ARROZAQIYAH</h4>
+                    <p class="small text-muted-footer">Lembaga pendidikan pencetak hamalatul Qur'an yang berkomitmen tinggi mengawal akhlak karimah dan sains moderasi beragama.</p>
+                </div>
+                <div class="col-md-3 md-offset-1">
+                    <h6 class="text-uppercase fw-bold text-white mb-3">Tautan Cepat</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#profil">Profil Pondok</a></li>
+                        <li class="mb-2"><a href="#program">Program Pendidikan</a></li>
+                        <li class="mb-2"><a href="#pendaftaran">Informasi Pendaftaran</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h6 class="text-uppercase fw-bold text-white mb-3">🔗 Media Sosial Resmi</h6>
+                    <div class="fs-4">
+                        <a href="#" class="me-3"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="me-3"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="me-3"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class=""><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="row text-center small text-muted">
+                <div class="col-12">
+                    <p class="mb-0">&copy; 2026 Pondok Pesantren Arrozaqiyah. Seluruh Hak Cipta Dilindungi.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+    <script>
+        // Inisialisasi Animasi Scroll (AOS)
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Inisialisasi Lightbox untuk Galeri Foto
+        const lightbox = GLightbox({
+            selector: '.glightbox'
+        });
+
+        // Kontrol Tombol Back To Top & Perubahan Warna Navbar saat di-scroll
+        const backToTopBtn = document.getElementById("backToTop");
+        const navbar = document.querySelector('.navbar');
+
+        window.onscroll = function() {
+            // Logika Back to Top
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "flex";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+
+            // Efek Bayangan Navbar saat Scroll
+            if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+                navbar.classList.add('shadow');
+            } else {
+                navbar.classList.remove('shadow');
+            }
+        };
+
+        backToTopBtn.addEventListener("click", function() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    </script>
+</body>
+</html>
